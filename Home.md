@@ -29,3 +29,34 @@ This in-turn means that the software stack will be as :
 
 This further will become clear with the following diagram : 
 ![wiki_generic_fs_stack.png](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/docs/wiki_generic_sf_stack.png)
+
+## Cool ! But, GSoC ends now :(
+Yeah, GSoC is a 3 month program and the 3 month time period ends on 23rd August 2016 as the [time-line says](https://developers.google.com/open-source/gsoc/timeline). The project will still be under development and I will keep on contributing to it to achieve all of its goals. I will further try to get the code mainlined to the Linux Kernels.
+
+As of now, following things have been developed :
+* [BeagleScope](https://github.com/ZeekHuge/BeagleScope)
+  * Notes : 
+    * [clpru_and_C_usage.notes](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/docs/clpru_and_C_usage.notes) : Highlighting some limitations and usage information about the clpru - PRU C compiler
+    * [current_remoteproc_driver.notes](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/docs/current_remoteproc_drivers.notes): Highlighting some of the current capabilities and insight into working of the remoteproc driver.
+  * Programmable Real Time units
+    * [firmware](https://github.com/ZeekHuge/BeagleScope/tree/port_to_4.4.12-ti-r31%2B/firmware)
+            The firmware that can sample 8bit wide data at frequencies lower than 25MHz. It can sample continuously in cycle and transfer data in form of data blocks using BLOCK_READ mode or can take a single sample using RAW_READ mode.
+    * [Various examples](https://github.com/ZeekHuge/BeagleScope/tree/port_to_4.4.12-ti-r31%2B/examples/firmware_exmples) : 
+      * [pru_blinky](https://github.com/ZeekHuge/BeagleScope/tree/port_to_4.4.12-ti-r31%2B/examples/firmware_exmples/pru_blinky) : The example to make a blinky on PRUs
+      * [pur_logic_replicate](https://github.com/ZeekHuge/BeagleScope/tree/port_to_4.4.12-ti-r31%2B/examples/firmware_exmples/pru_logic_replicate) : To input logic on an input pin and reproduce it on an output pin.
+      * [pru1_to_pru0_to_arm](https://github.com/ZeekHuge/BeagleScope/tree/port_to_4.4.12-ti-r31%2B/examples/firmware_exmples/pru1_to_pru0_to_arm) : example in which pru1 interrupts pru0 which further sends a message to arm.
+      * [PRU_inline_asm_blinky](https://github.com/ZeekHuge/BeagleScope/tree/port_to_4.4.12-ti-r31%2B/examples/firmware_exmples/PRU_inline_asm_blinky) : Example to make a blinky using inline assembly.
+      * [pur_pi_state_reader](https://github.com/ZeekHuge/BeagleScope/tree/port_to_4.4.12-ti-r31%2B/examples/firmware_exmples/pru_pin_state_reader) : example to send logic-state of an input pin as a message to the userspace
+  * Linux kernel
+    * [Example](https://github.com/ZeekHuge/BeagleScope/tree/port_to_4.4.12-ti-r31%2B/examples/kernel_examples) :
+      * [n-blinky](https://github.com/ZeekHuge/BeagleScope/tree/port_to_4.4.12-ti-r31%2B/examples/kernel_examples/n-blinky) : an example to show development of an rpmsg-client driver and associate a firmware with it.
+    * The project has to be developed in 2 steps:
+      * Step 1 - [beaglescope_driver]()
+        A single driver that registers itself as a rpmsg-client driver, it configures the PRU according to the given sampling frequency and starts sampling the data. The driver samples at 50% duty cycle and can sample at max 20MHz of sampling rate.
+       * Step 2 - [Parallel interface](https://github.com/ZeekHuge/BeagleScope/tree/port_to_4.4.12-ti-r31%2B/driver)
+         * [A platform driver pi-bus, specific to this platform](https://github.com/ZeekHuge/BeagleScope/tree/port_to_4.4.12-ti-r31%2B/driver)
+            The driver That register itself as a rpmsg-client driver and then as platform driver and binds with the platform-device associated with the pibus0 node (the node that represents a virtual parallel host in the device tree).
+         * [A generic core-bus driver named as parallel_interface](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/driver/parallel_interface.c). The core-bus device provides all the APIs required to register a device and a driver, except the devm_* based, managed APIs. It thus provides a mechanism to register a device driver and a platform-driver to provide device-to-driver bindings.
+          * [Some modifications in the beaglescope_driver](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/driver/beaglescope_driver.c) to make it register onto the parallel_interface core-driver with some dummy probe and remove functions.
+  * Testing work
+     The ADC EVM DC782A-P was tested with PRUs being a clock source with a clock driver circuit and the it was found to be working.
