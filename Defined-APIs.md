@@ -1,4 +1,3 @@
-# Defined APIs
 
 The project is under development and new features/APIs will be added soon. As of now, following APIs are exported by the [parallel_interface](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/driver/parallel_interface.c) module : 
 
