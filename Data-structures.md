@@ -1,4 +1,3 @@
-#Data structure
 The project is under development and new structure will be added and/or older structures will be modified. As of now, following structure are defined in the [parallel_interface.h](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/driver/parallel_interface.h) header file : 
 
 ----
