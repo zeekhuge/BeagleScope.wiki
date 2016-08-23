@@ -1,4 +1,3 @@
-# The device driver
 ## Why device driver ?
 If you have read the ["Why platform driver" section in the "Platform driver" page](https://github.com/ZeekHuge/BeagleScope/wiki/Platform-driver), with similar reasoning, its impractical for the developer of the core bus driver to accommodate limitations and features of all the device present in the market in one single driver. As a result, we need to have different drivers for different devices on the bus. These drivers are called device drivers.
 
