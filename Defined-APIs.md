@@ -97,3 +97,14 @@ The project is under development and new features/APIs will be added soon. As of
                         pi_driver type.
 
 | [Definition](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/driver/parallel_interface.h#L139) |
+
+---
+
+#### `static inline void pi_unregister_driver (struct pi_driver *pidrv)`
+
+      pi_unregister_driver              Function that can be used to unregister an
+                                        already registered device driver.
+          
+      @pidrv       The pi_driver structure associated with the device driver.
+
+| [Definition](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/driver/parallel_interface.h#L110) |
