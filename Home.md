@@ -1,6 +1,8 @@
 # BeagleScope
 BeagleScope, a project that aims to empower your beagleboard by providing with generic ways to use all the nifty features of the board, specially, the PRUs.
 
+*Would like to contribute ? Please head onto [this link](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/quickstart.md).*
+
 ## Welcome
 Open source hardware based organization [beagleboard.org](https://beagleboard.org) offers some cool embedded Linux boards. These boards are far more superior than most of the other boards in terms of specifications, the only downside being, the boards lack generic software support to use some of its nifty features.
 
@@ -62,7 +64,7 @@ As of now, following things have been developed :
 
 
 ## Releases by now :
-Though the project is quite young, [0.1 version](https://github.com/ZeekHuge/BeagleScope/releases/tag/v0.1) has been released.
+Though the project is quite young, [0.1 version](https://github.com/ZeekHuge/BeagleScope/releases/tag/v0.1) has been released. To use this release, please head on to [this link](https://github.com/ZeekHuge/BeagleScope#how-to-use-releases).
 
 
 ## Next release :
@@ -70,4 +72,5 @@ The next release with all the bugs/problems stated in v0.1 has already been deve
 
 
 ## Whats more ?
-Along the project, I have been able to few posts on my website 'https://zeekhuge.me' to make development kernel development on BeagleBone boards easy. New posts will be added soon, along with new examples for PRU programming.
+If you would like to see how this project came up, you can find weekly project reports on this [link](https://groups.google.com/forum/#!topic/beagleboard-gsoc/aSFxmYjrWuA).
+Also, along the project, I have been able to develop posts on my website 'https://zeekhuge.me' to make kernel development on BeagleBone boards easy. New posts will be added soon, along with new examples for PRU programming.
