@@ -18,7 +18,7 @@ For the platform driver to work, the driver :
 2. Must register itself as a platform driver, with matching [struct of_device_id](http://lxr.free-electrons.com/source/include/linux/mod_devicetable.h#L233).
 3. Once probed, the driver should use [pi_core_register_host()](https://github.com/ZeekHuge/BeagleScope/wiki/Defined-APIs#struct-pi_bus_host-pi_core_register_hoststruct-device-dev) API to register the host device. **Note that for now, the core bus driver only supports one pi bus host device. Registering more than one host device would produce undefined results.**
 4. Once the host device is registered, the platform driver must use this host device to register all its child devices by using the [pi_core_register_devices()](https://github.com/ZeekHuge/BeagleScope/wiki/Defined-APIs#int-pi_core_register_devicesstruct-pi_bus_host-pibushost) API.
-5. Should also use the [pi_core_unregister_host()](https://github.com/ZeekHuge/BeagleScope/wiki/Defined-APIs#struct-pi_bus_host-pi_core_register_hoststruct-device-dev) API to unregister the the host device when the platform driver is removed or the host device is itself removed.
+5. Should also use the [pi_core_unregister_host()](https://github.com/ZeekHuge/BeagleScope/wiki/Defined-APIs#int-pi_core_unregister_host-struct-pi_bus_host-pibushost) API to unregister the the host device when the platform driver is removed or the host device is itself removed.
 
 For now, thats all you need to do to get the registration part of the platform driver. For more information go onto the links for [APIs](https://github.com/ZeekHuge/BeagleScope/wiki/Defined-APIs) and the [data structures](https://github.com/ZeekHuge/BeagleScope/wiki/Data-structures).
 
