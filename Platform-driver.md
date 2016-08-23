@@ -1,4 +1,3 @@
-# Platform driver
 
 ## Why platform driver ?
 It sounds so good that the code is generic and can be used on different platforms, but thats not completely true. Just think about it, how can a developer, who writes the core bus driver, can accommodate all the features and limitations of vast variety of hardwares that are present in the market ? Its practically impossible to do so. To tackle with this problem, the core bus drives has a lower layer of platform driver.
