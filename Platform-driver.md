@@ -16,14 +16,14 @@ For the platform driver to work, the driver :
 
 1. Must include [parallel_interface.h](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/driver/parallel_interface.h) file.
 2. Must register itself as a platform driver, with matching [struct of_device_id](http://lxr.free-electrons.com/source/include/linux/mod_devicetable.h#L233).
-3. Once probed, the driver should use [pi_core_register_host()]() API to register the host device. **Note that for now, the core bus driver only supports one pi bus host device. Registering more than one host device would produce undefined results.**
-4. Once the host device is registered, the platform driver must use this host device to register all its child devices by using the [pi_core_register_devices()]() API.
-5. Should also use the [pi_core_unregister_host()]() API to unregister the the host device when the platform driver is removed or the host device is itself removed.
+3. Once probed, the driver should use [pi_core_register_host()](https://github.com/ZeekHuge/BeagleScope/wiki/Defined-APIs#struct-pi_bus_host-pi_core_register_hoststruct-device-dev) API to register the host device. **Note that for now, the core bus driver only supports one pi bus host device. Registering more than one host device would produce undefined results.**
+4. Once the host device is registered, the platform driver must use this host device to register all its child devices by using the [pi_core_register_devices()](https://github.com/ZeekHuge/BeagleScope/wiki/Defined-APIs#int-pi_core_register_devicesstruct-pi_bus_host-pibushost) API.
+5. Should also use the [pi_core_unregister_host()](https://github.com/ZeekHuge/BeagleScope/wiki/Defined-APIs#struct-pi_bus_host-pi_core_register_hoststruct-device-dev) API to unregister the the host device when the platform driver is removed or the host device is itself removed.
 
-For now, thats all you need to do to get the registration part of the platform driver. For more information about the APIs and the data structures can be [found here]().
+For now, thats all you need to do to get the registration part of the platform driver. For more information go onto the links for [APIs](https://github.com/ZeekHuge/BeagleScope/wiki/Defined-APIs) and the [data structures](https://github.com/ZeekHuge/BeagleScope/wiki/Data-structures).
 
 ## Relate it to the project now : 
-The platform driver in the project stack that this project is developing is the [pi-bus](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/driver/pi-bus.c) driver.
+The platform driver in the software stack that this project is developing is the [pi-bus](https://github.com/ZeekHuge/BeagleScope/blob/port_to_4.4.12-ti-r31%2B/driver/pi-bus.c) driver.
 On looking the source, you will find that it in-fact does all the required things, mentioned in the previous section. 
 The pi-bud drvier : 
 
