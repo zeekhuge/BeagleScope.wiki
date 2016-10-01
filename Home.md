@@ -68,7 +68,7 @@ Though the project is quite young, [0.1 version](https://github.com/ZeekHuge/Bea
 
 
 ## Next release :
-The next release with all the bugs/problems stated in v0.1 has already been developed with [this commit](https://github.com/ZeekHuge/BeagleScope/commit/cfe0217ad3e89d59c4d7dff8f137740313760398#diff-befba216cbbf53e2d0acd5e533f3ca27). Further testing is in progress and till now, data integrity at a sampling rate of 5MHz has been checked. Hence, its for sure that you will get the correct data at any frequency less than or equal to 5MHz. The next release will be released once the data testing is complete.
+The next release with the bugs/problems of v0.1 solved, has already been developed with [this commit](https://github.com/ZeekHuge/BeagleScope/commit/cfe0217ad3e89d59c4d7dff8f137740313760398#diff-befba216cbbf53e2d0acd5e533f3ca27). Further testing is in progress and till now, data integrity at a sampling rate of 5MHz has been checked. Hence, its for sure that you will get the correct data at any frequency less than or equal to 5MHz. The next release will be released once the data testing is complete.
 
 
 ## Whats more ?
